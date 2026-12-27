@@ -1,0 +1,13 @@
+services:
+  retail-flow-dashboard:
+    build: .
+    container_name: retail-flow-dashboard
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    environment:
+      - PORT=8787
+    volumes:
+      - ./data.json:/app/data.json
+      - ./data_compact.json:/app/data_compact.json
+      - ./status.json:/app/status.json
